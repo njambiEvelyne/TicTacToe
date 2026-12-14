@@ -15,7 +15,6 @@
         android:layout_marginBottom="24dp" />
 
     <GridLayout
-        android:id="@+id/board"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:columnCount="3"
@@ -36,6 +35,6 @@
         android:id="@+id/resetButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:text="Reset" />
+        android:text="Reset"
+        android:layout_marginTop="24dp" />
 </LinearLayout>
