@@ -1,47 +1,28 @@
 package com.example.tictactoe
 
 import android.os.Bundle
+import android.widget.Button
+import android.widget.TextView
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.tictactoe.ui.theme.TicTacToeTheme
 
 class MainActivity : ComponentActivity() {
+
+    private lateinit var buttons: List<Button>
+    private lateinit var statusText: TextView
+    private lateinit var resetButton: Button
+
+    private var currentPlayer = "X"
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            TicTacToeTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
-            }
-        }
-    }
-}
+        setContentView(R.layout.activity_main)
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    TicTacToeTheme {
-        Greeting("Android")
+        statusText = findViewById(R.id.statusText)
+        resetButton = findViewById(R.id.resetButton)
+        buttons = listOf(
+            findViewById(R.id.btn0), findViewById(R.id.btn1), findViewById(R.id.btn2),
+            findViewById(R.id.btn3), findViewById(R.id.btn4), findViewById(R.id.btn5),
+            findViewById(R.id.btn6), findViewById(R.id.btn7), findViewById(R.id.btn8)
+        )
     }
 }
