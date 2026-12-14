@@ -31,7 +31,16 @@
         android:text="Player X's turn"
         android:textColor="#FFFFFF"
         android:textSize="22sp"
-        android:layout_marginBottom="24dp" />
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:id="@+id/scoreText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="X: 0   O: 0"
+        android:textColor="#FFC857"
+        android:textSize="18sp"
+        android:layout_marginBottom="16dp" />
 
     <GridLayout
         android:layout_width="wrap_content"
