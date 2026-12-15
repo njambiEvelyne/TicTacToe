@@ -11,12 +11,8 @@ class MainActivity : ComponentActivity() {
 
     private lateinit var buttons: List<Button>
     private lateinit var statusText: TextView
-    private lateinit var modeText: TextView
-    private lateinit var resetButton: Button
     private lateinit var welcomeText: TextView
     private lateinit var startButton: Button
-    private lateinit var friendButton: Button
-    private lateinit var computerButton: Button
     private lateinit var menuContainer: LinearLayout
     private lateinit var gameContainer: LinearLayout
 
@@ -35,48 +31,60 @@ class MainActivity : ComponentActivity() {
         setContentView(R.layout.activity_main)
 
         statusText = findViewById(R.id.statusText)
-        modeText = findViewById(R.id.modeText)
-        resetButton = findViewById(R.id.resetButton)
         welcomeText = findViewById(R.id.welcomeText)
         startButton = findViewById(R.id.startButton)
-        friendButton = findViewById(R.id.friendButton)
-        computerButton = findViewById(R.id.computerButton)
         menuContainer = findViewById(R.id.menuContainer)
         gameContainer = findViewById(R.id.gameContainer)
+
         buttons = listOf(
             findViewById(R.id.btn0), findViewById(R.id.btn1), findViewById(R.id.btn2),
             findViewById(R.id.btn3), findViewById(R.id.btn4), findViewById(R.id.btn5),
             findViewById(R.id.btn6), findViewById(R.id.btn7), findViewById(R.id.btn8)
         )
-
         for (button in buttons) {
             button.setOnClickListener { onCellClicked(button) }
         }
-        resetButton.setOnClickListener { resetGame() }
-        startButton.setOnClickListener { showMenu() }
-        friendButton.setOnClickListener { startGame(false) }
-        computerButton.setOnClickListener { startGame(true) }
+
+        startButton.setOnClickListener { showScreen(menuContainer) }
+        findViewById<Button>(R.id.friendButton).setOnClickListener { startMatch(false) }
+        findViewById<Button>(R.id.computerButton).setOnClickListener { startMatch(true) }
+        findViewById<Button>(R.id.menuBackButton).setOnClickListener { showWelcome() }
+        findViewById<Button>(R.id.resetButton).setOnClickListener { resetGame() }
+        findViewById<Button>(R.id.backButton).setOnClickListener { showScreen(menuContainer) }
     }
 
-    private fun showMenu() {
+    private fun showWelcome() {
+        welcomeText.visibility = View.VISIBLE
+        startButton.visibility = View.VISIBLE
+        menuContainer.visibility = View.GONE
+        gameContainer.visibility = View.GONE
+    }
+
+    private fun showScreen(screen: LinearLayout) {
         welcomeText.visibility = View.GONE
         startButton.visibility = View.GONE
-        menuContainer.visibility = View.VISIBLE
+        menuContainer.visibility = View.GONE
+        gameContainer.visibility = View.GONE
+        screen.visibility = View.VISIBLE
     }
 
-    private fun startGame(computerMode: Boolean) {
-        vsComputer = computerMode
-        modeText.text = if (computerMode) "Playing the computer" else "Playing with a friend"
-        menuContainer.visibility = View.GONE
-        gameContainer.visibility = View.VISIBLE
+    private fun startMatch(computer: Boolean) {
+        vsComputer = computer
+        showScreen(gameContainer)
         resetGame()
     }
 
     private fun onCellClicked(button: Button) {
         if (gameOver || button.text.isNotEmpty()) return
+        if (vsComputer && currentPlayer == "O") return
+        playMove(button)
+        if (vsComputer && !gameOver && currentPlayer == "O") {
+            computerMove()
+        }
+    }
 
+    private fun playMove(button: Button) {
         button.text = currentPlayer
-
         if (hasWon()) {
             statusText.text = "Player $currentPlayer wins!"
             gameOver = true
@@ -89,6 +97,13 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private fun computerMove() {
+        val empty = buttons.filter { it.text.isEmpty() }
+        if (empty.isNotEmpty()) {
+            playMove(empty.random())
+        }
+    }
+
     private fun hasWon(): Boolean {
         return winLines.any { line ->
             val a = buttons[line[0]].text
@@ -97,7 +112,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun resetGame() {
-        buttons.forEach { it.text = "" }
+        for (button in buttons) button.text = ""
         currentPlayer = "X"
         gameOver = false
         statusText.text = "Player X's turn"
