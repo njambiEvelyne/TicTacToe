@@ -11,13 +11,18 @@ class MainActivity : ComponentActivity() {
 
     private lateinit var buttons: List<Button>
     private lateinit var statusText: TextView
+    private lateinit var modeText: TextView
     private lateinit var resetButton: Button
     private lateinit var welcomeText: TextView
     private lateinit var startButton: Button
+    private lateinit var friendButton: Button
+    private lateinit var computerButton: Button
+    private lateinit var menuContainer: LinearLayout
     private lateinit var gameContainer: LinearLayout
 
     private var currentPlayer = "X"
     private var gameOver = false
+    private var vsComputer = false
 
     private val winLines = listOf(
         listOf(0, 1, 2), listOf(3, 4, 5), listOf(6, 7, 8),
@@ -30,9 +35,13 @@ class MainActivity : ComponentActivity() {
         setContentView(R.layout.activity_main)
 
         statusText = findViewById(R.id.statusText)
+        modeText = findViewById(R.id.modeText)
         resetButton = findViewById(R.id.resetButton)
         welcomeText = findViewById(R.id.welcomeText)
         startButton = findViewById(R.id.startButton)
+        friendButton = findViewById(R.id.friendButton)
+        computerButton = findViewById(R.id.computerButton)
+        menuContainer = findViewById(R.id.menuContainer)
         gameContainer = findViewById(R.id.gameContainer)
         buttons = listOf(
             findViewById(R.id.btn0), findViewById(R.id.btn1), findViewById(R.id.btn2),
@@ -44,12 +53,21 @@ class MainActivity : ComponentActivity() {
             button.setOnClickListener { onCellClicked(button) }
         }
         resetButton.setOnClickListener { resetGame() }
-        startButton.setOnClickListener { startGame() }
+        startButton.setOnClickListener { showMenu() }
+        friendButton.setOnClickListener { startGame(false) }
+        computerButton.setOnClickListener { startGame(true) }
     }
 
-    private fun startGame() {
+    private fun showMenu() {
         welcomeText.visibility = View.GONE
         startButton.visibility = View.GONE
+        menuContainer.visibility = View.VISIBLE
+    }
+
+    private fun startGame(computerMode: Boolean) {
+        vsComputer = computerMode
+        modeText.text = if (computerMode) "Playing the computer" else "Playing with a friend"
+        menuContainer.visibility = View.GONE
         gameContainer.visibility = View.VISIBLE
         resetGame()
     }
