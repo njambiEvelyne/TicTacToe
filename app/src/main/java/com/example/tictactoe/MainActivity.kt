@@ -1,7 +1,9 @@
 package com.example.tictactoe
 
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.ComponentActivity
 
@@ -10,6 +12,9 @@ class MainActivity : ComponentActivity() {
     private lateinit var buttons: List<Button>
     private lateinit var statusText: TextView
     private lateinit var resetButton: Button
+    private lateinit var welcomeText: TextView
+    private lateinit var startButton: Button
+    private lateinit var gameContainer: LinearLayout
 
     private var currentPlayer = "X"
     private var gameOver = false
@@ -26,6 +31,9 @@ class MainActivity : ComponentActivity() {
 
         statusText = findViewById(R.id.statusText)
         resetButton = findViewById(R.id.resetButton)
+        welcomeText = findViewById(R.id.welcomeText)
+        startButton = findViewById(R.id.startButton)
+        gameContainer = findViewById(R.id.gameContainer)
         buttons = listOf(
             findViewById(R.id.btn0), findViewById(R.id.btn1), findViewById(R.id.btn2),
             findViewById(R.id.btn3), findViewById(R.id.btn4), findViewById(R.id.btn5),
@@ -36,6 +44,14 @@ class MainActivity : ComponentActivity() {
             button.setOnClickListener { onCellClicked(button) }
         }
         resetButton.setOnClickListener { resetGame() }
+        startButton.setOnClickListener { startGame() }
+    }
+
+    private fun startGame() {
+        welcomeText.visibility = View.GONE
+        startButton.visibility = View.GONE
+        gameContainer.visibility = View.VISIBLE
+        resetGame()
     }
 
     private fun onCellClicked(button: Button) {
