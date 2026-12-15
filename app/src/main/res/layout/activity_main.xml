@@ -8,20 +8,20 @@
     android:padding="16dp">
 
     <TextView
+        android:id="@+id/titleText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Tic Tac Toe"
         android:textColor="#FFC857"
         android:textSize="44sp"
         android:textStyle="bold"
-        android:layout_marginBottom="8dp" />
+        android:layout_marginBottom="16dp" />
 
-    <!-- Welcome screen: visible first, hidden after Start is pressed -->
     <TextView
         android:id="@+id/welcomeText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Welcome! Two players, take turns.\nGet three in a row to win."
+        android:text="Welcome! Players take turns.\nGet three in a row to win."
         android:textColor="#CCCCCC"
         android:textSize="18sp"
         android:gravity="center"
@@ -32,12 +32,10 @@
         android:layout_width="220dp"
         android:layout_height="60dp"
         android:text="Start Game"
-        android:textSize="20sp"
         android:textStyle="bold"
         android:backgroundTint="#FFC857"
         android:textColor="#1E2A38" />
 
-    <!-- Menu screen: hidden first, shown after Start is pressed -->
     <LinearLayout
         android:id="@+id/menuContainer"
         android:layout_width="wrap_content"
@@ -59,24 +57,28 @@
             android:layout_width="260dp"
             android:layout_height="60dp"
             android:text="Play with a friend"
-            android:textSize="18sp"
-            android:textStyle="bold"
             android:backgroundTint="#FFC857"
-            android:textColor="#1E2A38"
-            android:layout_marginBottom="16dp" />
+            android:textColor="#1E2A38" />
 
         <Button
             android:id="@+id/computerButton"
             android:layout_width="260dp"
             android:layout_height="60dp"
+            android:layout_marginTop="12dp"
             android:text="Play the computer"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:backgroundTint="#3E5C76"
+            android:backgroundTint="#FFC857"
+            android:textColor="#1E2A38" />
+
+        <Button
+            android:id="@+id/menuBackButton"
+            android:layout_width="260dp"
+            android:layout_height="60dp"
+            android:layout_marginTop="12dp"
+            android:text="Back"
+            android:backgroundTint="#44566C"
             android:textColor="#FFFFFF" />
     </LinearLayout>
 
-    <!-- Game screen: hidden first, shown after a mode is chosen -->
     <LinearLayout
         android:id="@+id/gameContainer"
         android:layout_width="wrap_content"
@@ -86,56 +88,41 @@
         android:visibility="gone">
 
         <TextView
-            android:id="@+id/modeText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Playing with a friend"
-            android:textColor="#CCCCCC"
-            android:textSize="16sp"
-            android:layout_marginBottom="8dp" />
-
-        <TextView
             android:id="@+id/statusText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Player X's turn"
             android:textColor="#FFFFFF"
             android:textSize="22sp"
-            android:layout_marginBottom="8dp" />
-
-        <TextView
-            android:id="@+id/scoreText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="X: 0   O: 0"
-            android:textColor="#FFC857"
-            android:textSize="18sp"
             android:layout_marginBottom="16dp" />
 
         <GridLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:columnCount="3"
-            android:rowCount="3">
+            android:columnCount="3">
 
-            <Button android:id="@+id/btn0" android:layout_width="100dp" android:layout_height="100dp" android:layout_margin="4dp" android:backgroundTint="#3E5C76" android:textColor="#FFFFFF" android:textSize="36sp" android:textStyle="bold" />
-            <Button android:id="@+id/btn1" android:layout_width="100dp" android:layout_height="100dp" android:layout_margin="4dp" android:backgroundTint="#3E5C76" android:textColor="#FFFFFF" android:textSize="36sp" android:textStyle="bold" />
-            <Button android:id="@+id/btn2" android:layout_width="100dp" android:layout_height="100dp" android:layout_margin="4dp" android:backgroundTint="#3E5C76" android:textColor="#FFFFFF" android:textSize="36sp" android:textStyle="bold" />
-            <Button android:id="@+id/btn3" android:layout_width="100dp" android:layout_height="100dp" android:layout_margin="4dp" android:backgroundTint="#3E5C76" android:textColor="#FFFFFF" android:textSize="36sp" android:textStyle="bold" />
-            <Button android:id="@+id/btn4" android:layout_width="100dp" android:layout_height="100dp" android:layout_margin="4dp" android:backgroundTint="#3E5C76" android:textColor="#FFFFFF" android:textSize="36sp" android:textStyle="bold" />
-            <Button android:id="@+id/btn5" android:layout_width="100dp" android:layout_height="100dp" android:layout_margin="4dp" android:backgroundTint="#3E5C76" android:textColor="#FFFFFF" android:textSize="36sp" android:textStyle="bold" />
-            <Button android:id="@+id/btn6" android:layout_width="100dp" android:layout_height="100dp" android:layout_margin="4dp" android:backgroundTint="#3E5C76" android:textColor="#FFFFFF" android:textSize="36sp" android:textStyle="bold" />
-            <Button android:id="@+id/btn7" android:layout_width="100dp" android:layout_height="100dp" android:layout_margin="4dp" android:backgroundTint="#3E5C76" android:textColor="#FFFFFF" android:textSize="36sp" android:textStyle="bold" />
-            <Button android:id="@+id/btn8" android:layout_width="100dp" android:layout_height="100dp" android:layout_margin="4dp" android:backgroundTint="#3E5C76" android:textColor="#FFFFFF" android:textSize="36sp" android:textStyle="bold" />
+            <Button android:id="@+id/btn0" android:layout_width="96dp" android:layout_height="96dp" android:textSize="32sp" android:layout_margin="4dp" />
+            <Button android:id="@+id/btn1" android:layout_width="96dp" android:layout_height="96dp" android:textSize="32sp" android:layout_margin="4dp" />
+            <Button android:id="@+id/btn2" android:layout_width="96dp" android:layout_height="96dp" android:textSize="32sp" android:layout_margin="4dp" />
+            <Button android:id="@+id/btn3" android:layout_width="96dp" android:layout_height="96dp" android:textSize="32sp" android:layout_margin="4dp" />
+            <Button android:id="@+id/btn4" android:layout_width="96dp" android:layout_height="96dp" android:textSize="32sp" android:layout_margin="4dp" />
+            <Button android:id="@+id/btn5" android:layout_width="96dp" android:layout_height="96dp" android:textSize="32sp" android:layout_margin="4dp" />
+            <Button android:id="@+id/btn6" android:layout_width="96dp" android:layout_height="96dp" android:textSize="32sp" android:layout_margin="4dp" />
+            <Button android:id="@+id/btn7" android:layout_width="96dp" android:layout_height="96dp" android:textSize="32sp" android:layout_margin="4dp" />
+            <Button android:id="@+id/btn8" android:layout_width="96dp" android:layout_height="96dp" android:textSize="32sp" android:layout_margin="4dp" />
         </GridLayout>
 
         <Button
             android:id="@+id/resetButton"
-            android:layout_width="wrap_content"
+            android:layout_width="200dp"
             android:layout_height="wrap_content"
-            android:text="Reset"
-            android:backgroundTint="#FFC857"
-            android:textColor="#1E2A38"
-            android:layout_marginTop="28dp" />
+            android:layout_marginTop="16dp"
+            android:text="Reset" />
+
+        <Button
+            android:id="@+id/backButton"
+            android:layout_width="200dp"
+            android:layout_height="wrap_content"
+            android:text="Back to menu" />
     </LinearLayout>
 </LinearLayout>
